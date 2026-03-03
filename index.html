@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delicious Friction - Mood Board</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Manrope:wght@300;400;600&family=Caveat:wght@400;600&family=Inter:wght@300;400;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0e0e;
+    --text: #e8e0d8;
+    --muted: #8a8078;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, #1a0a2e 0%, #0e0e0e 60%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(107,63,160,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-style: italic;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.2em;
+    background: linear-gradient(135deg, #e8e0d8 0%, #d4a55a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero .tagline {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 300;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+  .hero .subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.4rem;
+    color: #C76BC5;
+    margin-bottom: 1rem;
+  }
+  .hero .meta {
+    font-size: 0.75rem;
+    color: #555;
+    margin-top: 4rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTIONS */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    font-size: 2.4rem;
+    margin-bottom: 1.5rem;
+    color: #e8e0d8;
+  }
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 1.5rem;
+    margin-bottom: 0.8rem;
+  }
+  p { margin-bottom: 1rem; max-width: 680px; }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--muted), transparent);
+    margin: 60px auto;
+  }
+
+  /* PALETTE CARDS */
+  .palettes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+  }
+  @media (max-width: 800px) { .palettes { grid-template-columns: 1fr; } }
+
+  .palette-card {
+    background: #151515;
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid #222;
+    transition: border-color 0.3s;
+  }
+  .palette-card:hover { border-color: #444; }
+  .palette-card .palette-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .palette-card .palette-vibe {
+    font-family: 'Caveat', cursive;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 1.2rem;
+  }
+  .swatches {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .swatch {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    border: 2px solid #222;
+    position: relative;
+    cursor: default;
+  }
+  .swatch .tip {
+    display: none;
+    position: absolute;
+    bottom: -28px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    white-space: nowrap;
+    color: var(--muted);
+    background: #1a1a1a;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .swatch:hover .tip { display: block; }
+  .palette-desc {
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.7;
+  }
+  .palette-card .rec-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: rgba(212,165,90,0.15);
+    color: #d4a55a;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  /* GRADIENT BAR */
+  .gradient-bar {
+    height: 6px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+
+  /* TYPOGRAPHY SECTION */
+  .type-demo {
+    background: #151515;
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 30px;
+    border: 1px solid #222;
+  }
+  .type-demo .demo-headline {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.2;
+  }
+  .type-demo .demo-body {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 0.5rem;
+  }
+  .type-demo .demo-accent {
+    font-size: 1.3rem;
+    color: #C76BC5;
+  }
+  .type-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* MOOD TILES */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+  }
+  .mood-tile {
+    border-radius: 16px;
+    padding: 32px;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+  .mood-tile .mood-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 0.3rem;
+  }
+  .mood-tile .mood-desc {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+  }
+
+  /* PROMPT CARDS */
+  .prompt-section { margin-top: 40px; }
+  .prompt-card {
+    background: #151515;
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 24px;
+    border: 1px solid #222;
+    position: relative;
+  }
+  .prompt-card .tier-badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .tier-subtle { background: rgba(138,43,226,0.15); color: #8a2be2; }
+  .tier-sensual { background: rgba(217,79,122,0.15); color: #d94f7a; }
+  .tier-erotic { background: rgba(212,45,45,0.15); color: #e85555; }
+
+  .prompt-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+  }
+  .prompt-text {
+    background: #0a0a0a;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #ccc;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid #1a1a1a;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .prompt-text:hover { border-color: #444; }
+  .prompt-text::after {
+    content: 'click to copy';
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+  }
+  .prompt-meta {
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 0.7rem;
+    color: #333;
+    letter-spacing: 0.1em;
+  }
+
+  /* EXISTING ASSETS SECTION */
+  .assets-note {
+    background: linear-gradient(135deg, rgba(74,25,66,0.2), rgba(26,10,46,0.3));
+    border: 1px solid #2a1a2e;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.8;
+  }
+  .assets-note strong { color: #d4a55a; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="subtitle">mood board & visual direction</div>
+  <h1>Delicious Friction</h1>
+  <div class="tagline">It's All About The Grind</div>
+  <p style="color: var(--muted); max-width: 520px; font-size: 0.9rem;">
+    A sex-positive WLW lifestyle brand. Playful, bold, sensual, unapologetic.
+    The brand winks, it doesn't explain.
+  </p>
+  <div class="meta">Prepared by OptiMatic Solutions &middot; March 2026 &middot; For English Perez</div>
+</div>
+
+<!-- BRAND ESSENCE -->
+<section>
+  <div class="section-label">Brand DNA</div>
+  <h2>The Double Entendre Is the Strategy</h2>
+  <p>
+    "Delicious Friction" is an unapologetic double entendre. Those who know, know.
+    Those who don't will ask -- and that's the point. The discovery IS the product.
+  </p>
+  <p>
+    The registered trademark uses a flowing cursive script with exaggerated D and F flourishes.
+    This is the anchor. Every visual direction must complement, not compete with, that mark.
+  </p>
+
+  <div class="assets-note">
+    <strong>What you already have that works:</strong><br>
+    The cursive wordmark (white on black, black on white) is strong. The double female symbol + gold/city skyline
+    shows community pride energy. The fairy-lights-in-hands image has the right intimate warmth.<br><br>
+    <strong>What needs elevation:</strong><br>
+    Consistent color. Consistent typography pairing. The stock-photo backgrounds (highway, mountain meditation)
+    read generic/motivational rather than sensual/WLW. The CustomInk t-shirt silhouette is too literal.
+    We need imagery that makes the viewer <em>feel</em> something, not just see a logo on a background.
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PALETTES -->
+<section>
+  <div class="section-label">Color Direction</div>
+  <h2>Four Palettes. Pick Your Energy.</h2>
+  <p>Each palette shifts the brand along the femme-to-androgynous spectrum. All rooted in lesbian cultural color symbolism.</p>
+
+  <div class="palettes">
+
+    <!-- Palette A -->
+    <div class="palette-card">
+      <div class="palette-name">A. Sappho's Violet</div>
+      <div class="palette-vibe">High Femme. Historically literate.</div>
+      <div class="gradient-bar" style="background: linear-gradient(90deg, #6B3FA0, #C76BC5, #E4ACCF, #FAF4EE, #D4A55A);"></div>
+      <div class="swatches">
+        <div class="swatch" style="background:#6B3FA0;"><span class="tip">Deep Violet #6B3FA0</span></div>
+        <div class="swatch" style="background:#C76BC5;"><span class="tip">Dusty Orchid #C76BC5</span></div>
+        <div class="swatch" style="background:#E4ACCF;"><span class="tip">Blush Lavender #E4ACCF</span></div>
+        <div class="swatch" style="background:#FAF4EE; border-color:#ccc;"><span class="tip">Ivory Cream #FAF4EE</span></div>
+        <div class="swatch" style="background:#1A0A2E;"><span class="tip">Plum Black #1A0A2E</span></div>
+        <div class="swatch" style="background:#D4A55A;"><span class="tip">Satin Gold #D4A55A</span></div>
+      </div>
+      <div class="palette-desc">
+        Like a violet pinned to a silk blouse. 2,700 years of lesbian symbolism -- Sappho's poetry,
+        1920s Paris, the Lavender Menace. Unmistakably queer to those who know the history.
+        Femme-forward, sensual, premium.
+      </div>
+    </div>
+
+    <!-- Palette B -->
+    <div class="palette-card">
+      <div class="palette-name">B. Sunset Flag</div>
+      <div class="palette-vibe">Community recognizable. Full spectrum.</div>
+      <div class="gradient-bar" style="background: linear-gradient(90deg, #D52D00, #A50062, #FF9B55, #D461A6, #FFF8F0);"></div>
+      <div class="swatches">
+        <div class="swatch" style="background:#D52D00;"><span class="tip">Sunset Orange #D52D00</span></div>
+        <div class="swatch" style="background:#A50062;"><span class="tip">Deep Rose #A50062</span></div>
+        <div class="swatch" style="background:#FF9B55;"><span class="tip">Warm Coral #FF9B55</span></div>
+        <div class="swatch" style="background:#D461A6;"><span class="tip">Dusty Pink #D461A6</span></div>
+        <div class="swatch" style="background:#FFF8F0; border-color:#ccc;"><span class="tip">Warm Off-White #FFF8F0</span></div>
+        <div class="swatch" style="background:#1C1C1E;"><span class="tip">Charcoal #1C1C1E</span></div>
+      </div>
+      <div class="palette-desc">
+        Built from the lesbian pride flag (Emily Gwen, 2018). Maximum in-community recognition.
+        Bridges femme-to-GNC. Bold, unmistakable, community-first. Like walking into a pride booth
+        and immediately knowing "this is ours."
+      </div>
+    </div>
+
+    <!-- Palette C -->
+    <div class="palette-card">
+      <span class="rec-badge">Recommended Starting Point</span>
+      <div class="palette-name">C. Warm Sensual</div>
+      <div class="palette-vibe">Balanced. Body-positive. Premium.</div>
+      <div class="gradient-bar" style="background: linear-gradient(90deg, #4A1942, #E8A838, #D94F7A, #8A2BE2, #FAF0E6);"></div>
+      <div class="swatches">
+        <div class="swatch" style="background:#4A1942;"><span class="tip">Deep Plum #4A1942</span></div>
+        <div class="swatch" style="background:#E8A838;"><span class="tip">Hot Honey #E8A838</span></div>
+        <div class="swatch" style="background:#D94F7A;"><span class="tip">Blush #D94F7A</span></div>
+        <div class="swatch" style="background:#8A2BE2;"><span class="tip">Electric Lavender #8A2BE2</span></div>
+        <div class="swatch" style="background:#FAF0E6; border-color:#ccc;"><span class="tip">Bare #FAF0E6</span></div>
+        <div class="swatch" style="background:#1A1A2E;"><span class="tip">Midnight #1A1A2E</span></div>
+      </div>
+      <div class="palette-desc">
+        Like a brand you'd find in a boutique that sells silk robes. Neither hyper-femme nor androgynous.
+        Rooted in warmth, skin, intimacy. The Electric Lavender is a deliberate cultural nod without making
+        the whole palette purple. Sits at the futch center of the spectrum.
+      </div>
+    </div>
+
+    <!-- Palette D -->
+    <div class="palette-card">
+      <div class="palette-name">D. Power Neutral</div>
+      <div class="palette-vibe">Androgynous. Streetwear meets confidence.</div>
+      <div class="gradient-bar" style="background: linear-gradient(90deg, #1B3486, #B55690, #8A2BE2, #9B9B9B, #F5F2ED);"></div>
+      <div class="swatches">
+        <div class="swatch" style="background:#1B3486;"><span class="tip">Dark Indigo #1B3486</span></div>
+        <div class="swatch" style="background:#B55690;"><span class="tip">Muted Mauve #B55690</span></div>
+        <div class="swatch" style="background:#8A2BE2;"><span class="tip">Electric Lavender #8A2BE2</span></div>
+        <div class="swatch" style="background:#9B9B9B;"><span class="tip">Heather Grey #9B9B9B</span></div>
+        <div class="swatch" style="background:#F5F2ED; border-color:#ccc;"><span class="tip">Off-White #F5F2ED</span></div>
+        <div class="swatch" style="background:#111111;"><span class="tip">Near Black #111</span></div>
+      </div>
+      <div class="palette-desc">
+        Wildfang / FLAVNT energy. Leans butch-GNC. Confident, unfussy. Uses the butch flag's indigo-to-purple range.
+        The Muted Mauve keeps it from going fully masculine. Strongest for streetwear-first merch.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TYPOGRAPHY -->
+<section>
+  <div class="section-label">Typography</div>
+  <h2>Three Voices for Three Energies</h2>
+
+  <div class="type-demo" style="border-left: 3px solid #6B3FA0;">
+    <div class="type-label">Femme (Palettes A or B)</div>
+    <div class="demo-headline" style="font-family: 'Cormorant Garamond', serif; font-style: italic; color: #C76BC5;">
+      Delicious Friction
+    </div>
+    <div class="demo-body" style="font-family: 'Manrope', sans-serif;">
+      She tasted like Saturday night and smelled like Sunday morning. The kind of friction you don't apologize for.
+    </div>
+    <div class="demo-accent" style="font-family: 'Caveat', cursive;">
+      It's all about the grind.
+    </div>
+    <div class="type-label" style="margin-top: 12px;">Cormorant Garamond + Manrope + Caveat</div>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #E8A838;">
+    <div class="type-label">Balanced (Palette C)</div>
+    <div class="demo-headline" style="font-family: 'Playfair Display', serif; color: #E8A838;">
+      Delicious Friction
+    </div>
+    <div class="demo-body" style="font-family: 'Inter', sans-serif;">
+      She tasted like Saturday night and smelled like Sunday morning. The kind of friction you don't apologize for.
+    </div>
+    <div class="demo-accent" style="font-family: 'Caveat', cursive; color: #D94F7A;">
+      It's all about the grind.
+    </div>
+    <div class="type-label" style="margin-top: 12px;">Playfair Display + Inter + Caveat</div>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #1B3486;">
+    <div class="type-label">Androgynous (Palette D)</div>
+    <div class="demo-headline" style="font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 0.05em; color: #B55690;">
+      DELICIOUS FRICTION
+    </div>
+    <div class="demo-body" style="font-family: 'Manrope', sans-serif;">
+      She tasted like Saturday night and smelled like Sunday morning. The kind of friction you don't apologize for.
+    </div>
+    <div class="demo-accent" style="font-family: 'Permanent Marker', cursive; color: #8A2BE2;">
+      It's all about the grind.
+    </div>
+    <div class="type-label" style="margin-top: 12px;">Bebas Neue + Manrope + Permanent Marker</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MOOD TILES -->
+<section>
+  <div class="section-label">Mood & Texture</div>
+  <h2>What the Brand Should Feel Like</h2>
+  <p>These are the emotional textures. When generating images, chase these feelings, not just these visuals.</p>
+
+  <div class="mood-grid">
+    <div class="mood-tile" style="background: linear-gradient(135deg, #4A1942, #1A0A2E);">
+      <div class="mood-label" style="color: #E8A838;">Slow Burn</div>
+      <div class="mood-desc">
+        Two silhouettes close enough to feel warmth but not touching yet.
+        Backlit. Anticipation. The moment before the moment.
+      </div>
+    </div>
+    <div class="mood-tile" style="background: linear-gradient(135deg, #D94F7A, #4A1942);">
+      <div class="mood-label" style="color: #FAF0E6;">Heat</div>
+      <div class="mood-desc">
+        Tangled. Skin on skin. The grind made visible.
+        Sweat-glazed, golden-hour light. Unapologetic.
+      </div>
+    </div>
+    <div class="mood-tile" style="background: linear-gradient(135deg, #1A0A2E, #6B3FA0);">
+      <div class="mood-label" style="color: #C76BC5;">Aftermath</div>
+      <div class="mood-desc">
+        Rumpled sheets. A lazy smile. One shoulder bare.
+        The glow. Stillness that buzzes.
+      </div>
+    </div>
+    <div class="mood-tile" style="background: linear-gradient(135deg, #E8A838, #D94F7A);">
+      <div class="mood-label" style="color: #1A1A2E;">Pride</div>
+      <div class="mood-desc">
+        Wearing the name in public. The t-shirt that starts conversations.
+        Sunlight, laughter, the unashamed joy of being out.
+      </div>
+    </div>
+    <div class="mood-tile" style="background: linear-gradient(135deg, #8A2BE2, #D94F7A);">
+      <div class="mood-label" style="color: #FAF0E6;">Whisper</div>
+      <div class="mood-desc">
+        Lips close to an ear. Fairy lights. A handwritten note left on a pillow.
+        Intimacy that's playful, not performative.
+      </div>
+    </div>
+    <div class="mood-tile" style="background: linear-gradient(135deg, #1C1C1E, #D52D00);">
+      <div class="mood-label" style="color: #FF9B55;">Power</div>
+      <div class="mood-desc">
+        Leather. Eye contact. The one who owns the room.
+        Confidence that doesn't need permission.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IMAGE PROMPTS -->
+<section>
+  <div class="section-label">Image Generation Prompts</div>
+  <h2>Ready-to-Paste Prompts</h2>
+  <p>
+    Three tiers: <strong>Subtle</strong> (safe for Midjourney, Nano Banana, mainstream),
+    <strong>Sensual</strong> (CivitAI with RealVisXL or CyberRealistic),
+    and <strong>Erotic</strong> (CivitAI NSFW-enabled or local Stable Diffusion).
+    Click any prompt to copy.
+  </p>
+
+  <div class="prompt-section">
+
+    <!-- MOOD: SLOW BURN -->
+    <h3 style="margin-top: 30px; color: #E8A838;">Slow Burn / Anticipation</h3>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+      <h4>Two Silhouettes, Bedroom Window</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two feminine silhouettes standing close together backlit by warm golden window light, gauzy white curtains billowing, intimate atmosphere, one hand almost touching the other's face, editorial photography style, soft focus, warm amber and plum tones, Annie Leibovitz inspired, cinematic lighting, 35mm film grain</div>
+      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, nude, explicit</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
+      <h4>Forehead to Forehead, Bare Shoulders</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two beautiful women forehead to forehead, eyes closed, bare shoulders, warm golden hour light from side window, one woman's hand on the other's neck, intimate and tender, shallow depth of field, warm plum and honey color grading, silk sheets visible at bottom of frame, fine art photography, sensual not explicit, premium fashion editorial</div>
+      <div class="prompt-meta">Model: RealVisXL V5 or CyberRealistic XL &middot; Aspect: 4:5 &middot; CFG: 7 &middot; Steps: 30</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-erotic">Erotic / Uncensored</span>
+      <h4>Almost Kissing, Bodies Close</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women in lingerie, bodies pressed together, lips barely apart, one woman's thigh between the other's legs, warm candlelight, deep plum silk sheets, sweat on skin catching the light, intimate bedroom setting, passionate and tasteful, fine art erotic photography, shallow depth of field, warm golden and rose tones, Helmut Newton inspired composition</div>
+      <div class="prompt-meta">Model: RealVisXL V5 (NSFW enabled) or Flux Uncensored &middot; Aspect: 4:5 &middot; CFG: 7.5 &middot; Steps: 35</div>
+    </div>
+
+    <!-- MOOD: THE GRIND -->
+    <h3 style="margin-top: 50px; color: #D94F7A;">The Grind / Heat</h3>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+      <h4>Tangled Hands, Morning Light</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Close-up of two women's hands intertwined on rumpled white linen sheets, morning sunlight streaming through window casting warm stripes of golden light, one hand wearing a simple ring, intimate and serene, soft focus background, warm honey and cream tones, editorial lifestyle photography, 50mm lens</div>
+      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 1:1 &middot; Negative: text, watermark, face, explicit</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
+      <h4>Bodies Entangled, Golden Hour</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women's bodies intertwined on a bed, shot from above, one woman's face buried in the other's neck, bare backs and shoulders, legs wrapped together, warm golden hour light flooding the room, white sheets twisted around their hips, sweat-kissed skin, intimate and passionate, fine art photography, shallow depth of field, warm plum shadow tones with golden highlights</div>
+      <div class="prompt-meta">Model: RealVisXL V5 or CyberRealistic XL &middot; Aspect: 4:5 &middot; CFG: 7.5 &middot; Steps: 35</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-erotic">Erotic / Uncensored</span>
+      <h4>Scissoring Silhouette, Artistic</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Artistic silhouette of two women in scissoring position, bodies forming an X shape, backlit by warm amber light, shadows on cream wall behind them, visible pleasure on one woman's face in profile, sensual movement implied, fine art erotic photography, high contrast, dramatic lighting, tasteful composition, bodies partially obscured by shadow, deep plum and gold color grading</div>
+      <div class="prompt-meta">Model: RealVisXL V5 (NSFW) or Flux Uncensored V2 &middot; Aspect: 16:9 &middot; CFG: 7.5 &middot; Steps: 40</div>
+    </div>
+
+    <!-- MOOD: AFTERMATH -->
+    <h3 style="margin-top: 50px; color: #C76BC5;">Aftermath / The Glow</h3>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+      <h4>Lazy Morning, One Shoulder Bare</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Woman lying on her stomach on white sheets, one bare shoulder visible, lazy smile, morning light, second coffee cup on the nightstand suggesting a partner just out of frame, soft warm golden tones, shallow depth of field, intimate serene atmosphere, Italian Vogue editorial style, 85mm lens</div>
+      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 16:9 &middot; Negative: text, watermark, explicit, nude</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
+      <h4>Two Women, Post-Intimacy Glow</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women lying in bed together after making love, sheets pulled up to waist, one woman resting her head on the other's chest, fingers tracing patterns on bare skin, soft satisfied smiles, warm diffused morning light, rumpled plum-colored silk sheets, candle burned down on nightstand, intimate and peaceful, fine art boudoir photography, warm tones, soft focus</div>
+      <div class="prompt-meta">Model: RealVisXL V5 or Juggernaut XL &middot; Aspect: 16:9 &middot; CFG: 7 &middot; Steps: 30</div>
+    </div>
+
+    <!-- MOOD: PRIDE / MERCH -->
+    <h3 style="margin-top: 50px; color: #FF9B55;">Pride / Merch Lifestyle</h3>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+      <h4>Couple at Pride, Wearing the Brand</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women at a pride festival laughing together, one wearing a black crop top, the other in a tank top, sunlight and confetti, rainbow flags in soft-focus background, warm vibrant colors, joy and confidence, editorial street photography style, candid moment, golden hour lighting, shallow depth of field, sunset orange and deep rose color grading</div>
+      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, logo</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+      <h4>T-Shirt Mockup Lifestyle</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Confident woman leaning against a brick wall in urban setting, wearing a black oversized t-shirt, arms crossed, slight knowing smirk, warm late-afternoon light, editorial fashion photography, shallow depth of field, warm plum and gold color grading, streetwear aesthetic, shot on film, natural lighting</div>
+      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, logo on shirt</div>
+    </div>
+
+    <!-- LOGO CONCEPTS -->
+    <h3 style="margin-top: 50px; color: #8A2BE2;">Logo Concept Art</h3>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Logo</span>
+      <h4>The Scissors - Abstract Mark</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Minimalist abstract logo mark, two curved organic shapes intertwined suggesting open scissors, shapes overlap creating diamond negative space at center, elegant and flowing, single consistent line weight, fashion brand aesthetic, vector style, clean minimal lines, deep plum color on cream background, no photorealism, no text</div>
+      <div class="prompt-meta">Model: Midjourney v6 &middot; Aspect: 1:1 &middot; Style: --style raw &middot; Negative: photorealistic, text, watermark</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-sensual">Sensual / Logo</span>
+      <h4>The Scissors - Feminine Forms</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Abstract logo of two feminine silhouettes intertwined in intimate embrace, bodies forming scissor shape, sensual flowing lines, negative space at intersection point, artistic and tasteful, fashion brand logo, vector style, deep plum and blush pink gradient, elegant composition, single color on dark background, minimal, no text</div>
+      <div class="prompt-meta">Model: RealVisXL V5 (or any) &middot; Aspect: 1:1 &middot; CFG: 7 &middot; Steps: 30</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-subtle">Subtle / Logo</span>
+      <h4>Two Flames - Merging</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Logo of two stylized flames leaning toward each other, tips touching and merging at top into single point, gradient from deep rose through coral to golden at merge point, flame silhouettes subtly suggest two face profiles, modern fashion brand, vector, clean lines, dark background, no text, minimal</div>
+      <div class="prompt-meta">Model: Midjourney v6 &middot; Aspect: 1:1 &middot; Style: --style raw</div>
+    </div>
+
+    <div class="prompt-card">
+      <span class="tier-badge tier-erotic">Erotic / Logo Concept Art</span>
+      <h4>Two Flames - Feminine Fire</h4>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two feminine flame figures intertwined, bodies made of flowing fire, merging at hips and lips, sensual dance of heat, gradient from deep rose through coral to golden at contact points, artistic erotic energy, logo design inspiration, vector illustration, dark plum background, abstract not literal, elegant and bold</div>
+      <div class="prompt-meta">Model: CivitAI / RealVisXL &middot; Aspect: 1:1 &middot; CFG: 7.5 &middot; Steps: 35</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- GENERATION GUIDE -->
+<section>
+  <div class="section-label">How To Generate</div>
+  <h2>Quick-Start Guide</h2>
+
+  <div class="type-demo" style="border-left: 3px solid #E8A838;">
+    <h3 style="color: #E8A838;">For Subtle Prompts (Free, Easy)</h3>
+    <p style="color: #aaa;">
+      <strong>Nano Banana:</strong> Open Google AI Studio, use Imagen 3. Paste prompt directly.<br>
+      <strong>Midjourney:</strong> Discord bot. /imagine [paste prompt]. Add --ar 4:5 --v 6 --style raw for logos.<br>
+      <strong>Tip:</strong> If it gets blocked, add "fashion editorial," "Italian Vogue," or "Annie Leibovitz inspired" to the prompt.
+    </p>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #D94F7A; margin-top: 20px;">
+    <h3 style="color: #D94F7A;">For Sensual + Erotic Prompts</h3>
+    <p style="color: #aaa;">
+      <strong>CivitAI (recommended start):</strong><br>
+      1. Go to civitai.com, create account<br>
+      2. Settings > toggle "Show NSFW" on<br>
+      3. Go to "Generate" tab<br>
+      4. Select model: RealVisXL V5.0 or CyberRealistic XL<br>
+      5. Paste prompt. Set CFG to 7-7.5, Steps to 30-35<br>
+      6. Generate. Free daily credits available.<br><br>
+      <strong>Negative prompt for all:</strong> crude, low quality, deformed, text, watermark, cartoon, anime, 3d render, blurry
+    </p>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #8A2BE2; margin-top: 20px;">
+    <h3 style="color: #8A2BE2;">Color Grading by Palette</h3>
+    <p style="color: #aaa;">
+      Add these to the END of any prompt to shift the image toward your chosen palette:<br><br>
+      <strong>Palette A:</strong> "deep violet and lavender color grading, plum shadows, golden highlights"<br>
+      <strong>Palette B:</strong> "sunset orange and deep rose color grading, coral warmth, pink highlights"<br>
+      <strong>Palette C:</strong> "deep plum and honey color grading, blush accents, warm golden light"<br>
+      <strong>Palette D:</strong> "dark indigo and mauve color grading, cool shadows, electric lavender accents"
+    </p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NEXT STEPS -->
+<section>
+  <div class="section-label">Decision Points</div>
+  <h2>What We Need From English</h2>
+  <div style="font-size: 0.95rem; line-height: 2; color: #aaa;">
+    <p>1. <strong style="color: #e8e0d8;">Pick a palette</strong> (A/B/C/D or "I like the plum from C with the orange from B")</p>
+    <p>2. <strong style="color: #e8e0d8;">Pick a typography energy</strong> (femme / balanced / androgynous)</p>
+    <p>3. <strong style="color: #e8e0d8;">React to generated images</strong> -- "more like this, less like that" is all we need</p>
+    <p>4. <strong style="color: #e8e0d8;">Where on the subtle-to-erotic spectrum?</strong> Social media = subtle tier. Merch for pride events = sensual. Private/subscription content = erotic tier.</p>
+  </div>
+</section>
+
+<div class="footer">
+  Delicious Friction&trade; is a registered trademark of English Perez<br>
+  Mood board prepared by OptiMatic Solutions LLC &middot; March 2026
+</div>
+
+<script>
+function copyPrompt(el) {
+  const text = el.innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = el.style.borderColor;
+    el.style.borderColor = '#D4A55A';
+    setTimeout(() => { el.style.borderColor = orig; }, 1000);
+  });
+}
+</script>
+</body>
+</html>
