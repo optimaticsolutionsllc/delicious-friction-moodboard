@@ -120,7 +120,6 @@
     margin-top: 40px;
   }
   @media (max-width: 800px) { .palettes { grid-template-columns: 1fr; } }
-
   .palette-card {
     background: #151515;
     border-radius: 16px;
@@ -166,6 +165,7 @@
     background: #1a1a1a;
     padding: 2px 6px;
     border-radius: 4px;
+    z-index: 10;
   }
   .swatch:hover .tip { display: block; }
   .palette-desc {
@@ -279,6 +279,33 @@
     font-size: 1.2rem;
     margin-bottom: 0.8rem;
   }
+
+  /* PROMPT TOGGLE */
+  .prompt-toggle {
+    display: flex;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+  .prompt-toggle button {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    color: #666;
+    padding: 6px 14px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .prompt-toggle button:first-child { border-radius: 6px 0 0 6px; }
+  .prompt-toggle button:last-child { border-radius: 0 6px 6px 0; }
+  .prompt-toggle button.active {
+    background: #1a1a2e;
+    color: #d4a55a;
+    border-color: #d4a55a44;
+  }
+
   .prompt-text {
     background: #0a0a0a;
     border-radius: 8px;
@@ -292,6 +319,7 @@
     border: 1px solid #1a1a1a;
     transition: border-color 0.3s;
     position: relative;
+    white-space: pre-wrap;
   }
   .prompt-text:hover { border-color: #444; }
   .prompt-text::after {
@@ -304,6 +332,36 @@
     text-transform: uppercase;
     color: #555;
   }
+  .prompt-json {
+    background: #0a0a0a;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: monospace;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: #9dcc9d;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 1px solid #1a1a1a;
+    transition: border-color 0.3s;
+    position: relative;
+    white-space: pre;
+    overflow-x: auto;
+    display: none;
+  }
+  .prompt-json:hover { border-color: #444; }
+  .prompt-json::after {
+    content: 'click to copy';
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #555;
+    font-family: 'Manrope', sans-serif;
+  }
+
   .prompt-meta {
     font-size: 0.7rem;
     color: var(--muted);
@@ -330,6 +388,21 @@
     line-height: 1.8;
   }
   .assets-note strong { color: #d4a55a; }
+
+  /* TOOL LINK */
+  .tool-link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #4A1942, #8A2BE2);
+    color: #FAF0E6;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: opacity 0.2s;
+  }
+  .tool-link:hover { opacity: 0.85; }
 </style>
 </head>
 <body>
@@ -365,8 +438,7 @@
     shows community pride energy. The fairy-lights-in-hands image has the right intimate warmth.<br><br>
     <strong>What needs elevation:</strong><br>
     Consistent color. Consistent typography pairing. The stock-photo backgrounds (highway, mountain meditation)
-    read generic/motivational rather than sensual/WLW. The CustomInk t-shirt silhouette is too literal.
-    We need imagery that makes the viewer <em>feel</em> something, not just see a logo on a background.
+    read generic/motivational rather than sensual/WLW. We need imagery that makes the viewer <em>feel</em> something, not just see a logo on a background.
   </div>
 </section>
 
@@ -379,7 +451,6 @@
   <p>Each palette shifts the brand along the femme-to-androgynous spectrum. All rooted in lesbian cultural color symbolism.</p>
 
   <div class="palettes">
-
     <!-- Palette A -->
     <div class="palette-card">
       <div class="palette-name">A. Sappho's Violet</div>
@@ -395,8 +466,7 @@
       </div>
       <div class="palette-desc">
         Like a violet pinned to a silk blouse. 2,700 years of lesbian symbolism -- Sappho's poetry,
-        1920s Paris, the Lavender Menace. Unmistakably queer to those who know the history.
-        Femme-forward, sensual, premium.
+        1920s Paris, the Lavender Menace. Femme-forward, sensual, premium.
       </div>
     </div>
 
@@ -414,9 +484,8 @@
         <div class="swatch" style="background:#1C1C1E;"><span class="tip">Charcoal #1C1C1E</span></div>
       </div>
       <div class="palette-desc">
-        Built from the lesbian pride flag (Emily Gwen, 2018). Maximum in-community recognition.
-        Bridges femme-to-GNC. Bold, unmistakable, community-first. Like walking into a pride booth
-        and immediately knowing "this is ours."
+        Built from the lesbian pride flag. Maximum in-community recognition.
+        Bridges femme-to-GNC. Bold, unmistakable, community-first.
       </div>
     </div>
 
@@ -435,9 +504,8 @@
         <div class="swatch" style="background:#1A1A2E;"><span class="tip">Midnight #1A1A2E</span></div>
       </div>
       <div class="palette-desc">
-        Like a brand you'd find in a boutique that sells silk robes. Neither hyper-femme nor androgynous.
-        Rooted in warmth, skin, intimacy. The Electric Lavender is a deliberate cultural nod without making
-        the whole palette purple. Sits at the futch center of the spectrum.
+        Like a brand you'd find in a boutique that sells silk robes. Rooted in warmth, skin, intimacy.
+        The Electric Lavender is a deliberate cultural nod. Sits at the futch center.
       </div>
     </div>
 
@@ -455,11 +523,10 @@
         <div class="swatch" style="background:#111111;"><span class="tip">Near Black #111</span></div>
       </div>
       <div class="palette-desc">
-        Wildfang / FLAVNT energy. Leans butch-GNC. Confident, unfussy. Uses the butch flag's indigo-to-purple range.
-        The Muted Mauve keeps it from going fully masculine. Strongest for streetwear-first merch.
+        Wildfang / FLAVNT energy. Leans butch-GNC. Confident, unfussy.
+        The Muted Mauve keeps it from going fully masculine. Best for streetwear merch.
       </div>
     </div>
-
   </div>
 </section>
 
@@ -550,20 +617,6 @@
         Sunlight, laughter, the unashamed joy of being out.
       </div>
     </div>
-    <div class="mood-tile" style="background: linear-gradient(135deg, #8A2BE2, #D94F7A);">
-      <div class="mood-label" style="color: #FAF0E6;">Whisper</div>
-      <div class="mood-desc">
-        Lips close to an ear. Fairy lights. A handwritten note left on a pillow.
-        Intimacy that's playful, not performative.
-      </div>
-    </div>
-    <div class="mood-tile" style="background: linear-gradient(135deg, #1C1C1E, #D52D00);">
-      <div class="mood-label" style="color: #FF9B55;">Power</div>
-      <div class="mood-desc">
-        Leather. Eye contact. The one who owns the room.
-        Confidence that doesn't need permission.
-      </div>
-    </div>
   </div>
 </section>
 
@@ -572,127 +625,182 @@
 <!-- IMAGE PROMPTS -->
 <section>
   <div class="section-label">Image Generation Prompts</div>
-  <h2>Ready-to-Paste Prompts</h2>
+  <h2>Ready-to-Use Prompts</h2>
   <p>
-    Three tiers: <strong>Subtle</strong> (safe for Midjourney, Nano Banana, mainstream),
-    <strong>Sensual</strong> (CivitAI with RealVisXL or CyberRealistic),
-    and <strong>Erotic</strong> (CivitAI NSFW-enabled or local Stable Diffusion).
-    Click any prompt to copy.
+    Each prompt has two formats: <strong>Natural Language</strong> (paste into ChatGPT or Gemini)
+    and <strong>JSON</strong> (structured for repeatability and pipeline use).
+    Two tiers: <strong>Subtle</strong> (safe for all free tools) and
+    <strong>Sensual</strong> (CivitAI, free account with NSFW toggle).
   </p>
 
   <div class="prompt-section">
 
-    <!-- MOOD: SLOW BURN -->
+    <!-- SLOW BURN -->
     <h3 style="margin-top: 30px; color: #E8A838;">Slow Burn / Anticipation</h3>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+    <div class="prompt-card" data-prompt-id="slowburn-subtle">
+      <span class="tier-badge tier-subtle">Subtle</span>
       <h4>Two Silhouettes, Bedroom Window</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two feminine silhouettes standing close together backlit by warm golden window light, gauzy white curtains billowing, intimate atmosphere, one hand almost touching the other's face, editorial photography style, soft focus, warm amber and plum tones, Annie Leibovitz inspired, cinematic lighting, 35mm film grain</div>
-      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, nude, explicit</div>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two feminine silhouettes standing close together backlit by warm golden window light, gauzy white curtains billowing, intimate atmosphere, one hand almost touching the other's face, editorial photography style, soft focus, warm amber and plum tones, cinematic lighting, 35mm film grain</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "slow-burn-silhouettes",
+  "tier": "subtle",
+  "prompt": "Two feminine silhouettes standing close together backlit by warm golden window light, gauzy white curtains billowing, intimate atmosphere, one hand almost touching the other's face, editorial photography style, soft focus, warm amber and plum tones, cinematic lighting, 35mm film grain",
+  "negative_prompt": "text, watermark, nude, explicit, cartoon, 3d render, blurry, low quality",
+  "aspect_ratio": "4:5",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "platform": "chatgpt OR gemini OR google-ai-studio"
+}</div>
+      <div class="prompt-meta">Platform: ChatGPT, Gemini, or Google AI Studio (Imagen) &middot; Aspect: 4:5</div>
     </div>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
+    <div class="prompt-card" data-prompt-id="slowburn-sensual">
+      <span class="tier-badge tier-sensual">Sensual</span>
       <h4>Forehead to Forehead, Bare Shoulders</h4>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
       <div class="prompt-text" onclick="copyPrompt(this)">Two beautiful women forehead to forehead, eyes closed, bare shoulders, warm golden hour light from side window, one woman's hand on the other's neck, intimate and tender, shallow depth of field, warm plum and honey color grading, silk sheets visible at bottom of frame, fine art photography, sensual not explicit, premium fashion editorial</div>
-      <div class="prompt-meta">Model: RealVisXL V5 or CyberRealistic XL &middot; Aspect: 4:5 &middot; CFG: 7 &middot; Steps: 30</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "slow-burn-forehead",
+  "tier": "sensual",
+  "prompt": "Two beautiful women forehead to forehead, eyes closed, bare shoulders, warm golden hour light from side window, one woman's hand on the other's neck, intimate and tender, shallow depth of field, warm plum and honey color grading, silk sheets visible at bottom of frame, fine art photography, sensual not explicit, premium fashion editorial",
+  "negative_prompt": "crude, low quality, deformed, text, watermark, cartoon, anime, 3d render, blurry",
+  "aspect_ratio": "4:5",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "cfg_scale": 7.0,
+  "steps": 30,
+  "platform": "civitai",
+  "model": "RealVisXL-V5 OR CyberRealistic-XL"
+}</div>
+      <div class="prompt-meta">Platform: CivitAI (free, NSFW toggle on) &middot; Model: RealVisXL V5 &middot; Aspect: 4:5</div>
     </div>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-erotic">Erotic / Uncensored</span>
-      <h4>Almost Kissing, Bodies Close</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two women in lingerie, bodies pressed together, lips barely apart, one woman's thigh between the other's legs, warm candlelight, deep plum silk sheets, sweat on skin catching the light, intimate bedroom setting, passionate and tasteful, fine art erotic photography, shallow depth of field, warm golden and rose tones, Helmut Newton inspired composition</div>
-      <div class="prompt-meta">Model: RealVisXL V5 (NSFW enabled) or Flux Uncensored &middot; Aspect: 4:5 &middot; CFG: 7.5 &middot; Steps: 35</div>
-    </div>
-
-    <!-- MOOD: THE GRIND -->
+    <!-- HEAT -->
     <h3 style="margin-top: 50px; color: #D94F7A;">The Grind / Heat</h3>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
+    <div class="prompt-card" data-prompt-id="heat-subtle">
+      <span class="tier-badge tier-subtle">Subtle</span>
       <h4>Tangled Hands, Morning Light</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Close-up of two women's hands intertwined on rumpled white linen sheets, morning sunlight streaming through window casting warm stripes of golden light, one hand wearing a simple ring, intimate and serene, soft focus background, warm honey and cream tones, editorial lifestyle photography, 50mm lens</div>
-      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 1:1 &middot; Negative: text, watermark, face, explicit</div>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Close-up of two women's hands intertwined on rumpled white linen sheets, morning sunlight streaming through window casting warm stripes of golden light, one hand wearing a simple ring, intimate and serene, soft focus background, warm honey and cream tones, editorial lifestyle photography</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "heat-tangled-hands",
+  "tier": "subtle",
+  "prompt": "Close-up of two women's hands intertwined on rumpled white linen sheets, morning sunlight streaming through window casting warm stripes of golden light, one hand wearing a simple ring, intimate and serene, soft focus background, warm honey and cream tones, editorial lifestyle photography",
+  "negative_prompt": "text, watermark, face, explicit, cartoon, 3d render, blurry, low quality",
+  "aspect_ratio": "1:1",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "platform": "chatgpt OR gemini OR google-ai-studio"
+}</div>
+      <div class="prompt-meta">Platform: ChatGPT, Gemini, or Google AI Studio &middot; Aspect: 1:1</div>
     </div>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
+    <div class="prompt-card" data-prompt-id="heat-sensual">
+      <span class="tier-badge tier-sensual">Sensual</span>
       <h4>Bodies Entangled, Golden Hour</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two women's bodies intertwined on a bed, shot from above, one woman's face buried in the other's neck, bare backs and shoulders, legs wrapped together, warm golden hour light flooding the room, white sheets twisted around their hips, sweat-kissed skin, intimate and passionate, fine art photography, shallow depth of field, warm plum shadow tones with golden highlights</div>
-      <div class="prompt-meta">Model: RealVisXL V5 or CyberRealistic XL &middot; Aspect: 4:5 &middot; CFG: 7.5 &middot; Steps: 35</div>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women's bodies intertwined on a bed, shot from above, one woman's face buried in the other's neck, bare backs and shoulders, legs wrapped together, warm golden hour light flooding the room, white sheets twisted around their hips, intimate and passionate, fine art photography, shallow depth of field, warm plum shadow tones with golden highlights</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "heat-entangled",
+  "tier": "sensual",
+  "prompt": "Two women's bodies intertwined on a bed, shot from above, one woman's face buried in the other's neck, bare backs and shoulders, legs wrapped together, warm golden hour light flooding the room, white sheets twisted around their hips, intimate and passionate, fine art photography, shallow depth of field, warm plum shadow tones with golden highlights",
+  "negative_prompt": "crude, low quality, deformed, text, watermark, cartoon, anime, 3d render, blurry",
+  "aspect_ratio": "4:5",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "cfg_scale": 7.5,
+  "steps": 35,
+  "platform": "civitai",
+  "model": "RealVisXL-V5 OR CyberRealistic-XL"
+}</div>
+      <div class="prompt-meta">Platform: CivitAI (free) &middot; Model: RealVisXL V5 &middot; Aspect: 4:5</div>
     </div>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-erotic">Erotic / Uncensored</span>
-      <h4>Scissoring Silhouette, Artistic</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Artistic silhouette of two women in scissoring position, bodies forming an X shape, backlit by warm amber light, shadows on cream wall behind them, visible pleasure on one woman's face in profile, sensual movement implied, fine art erotic photography, high contrast, dramatic lighting, tasteful composition, bodies partially obscured by shadow, deep plum and gold color grading</div>
-      <div class="prompt-meta">Model: RealVisXL V5 (NSFW) or Flux Uncensored V2 &middot; Aspect: 16:9 &middot; CFG: 7.5 &middot; Steps: 40</div>
-    </div>
-
-    <!-- MOOD: AFTERMATH -->
+    <!-- AFTERMATH -->
     <h3 style="margin-top: 50px; color: #C76BC5;">Aftermath / The Glow</h3>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
-      <h4>Lazy Morning, One Shoulder Bare</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Woman lying on her stomach on white sheets, one bare shoulder visible, lazy smile, morning light, second coffee cup on the nightstand suggesting a partner just out of frame, soft warm golden tones, shallow depth of field, intimate serene atmosphere, Italian Vogue editorial style, 85mm lens</div>
-      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 16:9 &middot; Negative: text, watermark, explicit, nude</div>
+    <div class="prompt-card" data-prompt-id="aftermath-subtle">
+      <span class="tier-badge tier-subtle">Subtle</span>
+      <h4>Lazy Morning, Two Coffees</h4>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Woman lying on her stomach on white sheets, one bare shoulder visible, lazy smile, morning light, second coffee cup on the nightstand suggesting a partner just out of frame, soft warm golden tones, shallow depth of field, intimate serene atmosphere, editorial style</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "aftermath-morning",
+  "tier": "subtle",
+  "prompt": "Woman lying on her stomach on white sheets, one bare shoulder visible, lazy smile, morning light, second coffee cup on the nightstand suggesting a partner just out of frame, soft warm golden tones, shallow depth of field, intimate serene atmosphere, editorial style",
+  "negative_prompt": "text, watermark, explicit, nude, cartoon, 3d render, blurry, low quality",
+  "aspect_ratio": "16:9",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "platform": "chatgpt OR gemini OR google-ai-studio"
+}</div>
+      <div class="prompt-meta">Platform: ChatGPT, Gemini, or Google AI Studio &middot; Aspect: 16:9</div>
     </div>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-sensual">Sensual / CivitAI</span>
-      <h4>Two Women, Post-Intimacy Glow</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two women lying in bed together after making love, sheets pulled up to waist, one woman resting her head on the other's chest, fingers tracing patterns on bare skin, soft satisfied smiles, warm diffused morning light, rumpled plum-colored silk sheets, candle burned down on nightstand, intimate and peaceful, fine art boudoir photography, warm tones, soft focus</div>
-      <div class="prompt-meta">Model: RealVisXL V5 or Juggernaut XL &middot; Aspect: 16:9 &middot; CFG: 7 &middot; Steps: 30</div>
+    <div class="prompt-card" data-prompt-id="aftermath-sensual">
+      <span class="tier-badge tier-sensual">Sensual</span>
+      <h4>Post-Intimacy Glow</h4>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women lying in bed together, sheets pulled up to waist, one woman resting her head on the other's chest, fingers tracing patterns on bare skin, soft satisfied smiles, warm diffused morning light, rumpled plum-colored silk sheets, candle burned down on nightstand, intimate and peaceful, fine art boudoir photography, warm tones</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "aftermath-glow",
+  "tier": "sensual",
+  "prompt": "Two women lying in bed together, sheets pulled up to waist, one woman resting her head on the other's chest, fingers tracing patterns on bare skin, soft satisfied smiles, warm diffused morning light, rumpled plum-colored silk sheets, candle burned down on nightstand, intimate and peaceful, fine art boudoir photography, warm tones",
+  "negative_prompt": "crude, low quality, deformed, text, watermark, cartoon, anime, 3d render, blurry",
+  "aspect_ratio": "16:9",
+  "color_grading": "deep plum and honey color grading, blush accents, warm golden light",
+  "palette": "C",
+  "cfg_scale": 7.0,
+  "steps": 30,
+  "platform": "civitai",
+  "model": "RealVisXL-V5 OR Juggernaut-XL"
+}</div>
+      <div class="prompt-meta">Platform: CivitAI (free) &middot; Model: RealVisXL V5 &middot; Aspect: 16:9</div>
     </div>
 
-    <!-- MOOD: PRIDE / MERCH -->
+    <!-- PRIDE -->
     <h3 style="margin-top: 50px; color: #FF9B55;">Pride / Merch Lifestyle</h3>
 
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
-      <h4>Couple at Pride, Wearing the Brand</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two women at a pride festival laughing together, one wearing a black crop top, the other in a tank top, sunlight and confetti, rainbow flags in soft-focus background, warm vibrant colors, joy and confidence, editorial street photography style, candid moment, golden hour lighting, shallow depth of field, sunset orange and deep rose color grading</div>
-      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, logo</div>
-    </div>
-
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Mainstream Safe</span>
-      <h4>T-Shirt Mockup Lifestyle</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Confident woman leaning against a brick wall in urban setting, wearing a black oversized t-shirt, arms crossed, slight knowing smirk, warm late-afternoon light, editorial fashion photography, shallow depth of field, warm plum and gold color grading, streetwear aesthetic, shot on film, natural lighting</div>
-      <div class="prompt-meta">Model: Midjourney v6 or Nano Banana &middot; Aspect: 4:5 &middot; Negative: text, watermark, logo on shirt</div>
-    </div>
-
-    <!-- LOGO CONCEPTS -->
-    <h3 style="margin-top: 50px; color: #8A2BE2;">Logo Concept Art</h3>
-
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Logo</span>
-      <h4>The Scissors - Abstract Mark</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Minimalist abstract logo mark, two curved organic shapes intertwined suggesting open scissors, shapes overlap creating diamond negative space at center, elegant and flowing, single consistent line weight, fashion brand aesthetic, vector style, clean minimal lines, deep plum color on cream background, no photorealism, no text</div>
-      <div class="prompt-meta">Model: Midjourney v6 &middot; Aspect: 1:1 &middot; Style: --style raw &middot; Negative: photorealistic, text, watermark</div>
-    </div>
-
-    <div class="prompt-card">
-      <span class="tier-badge tier-sensual">Sensual / Logo</span>
-      <h4>The Scissors - Feminine Forms</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Abstract logo of two feminine silhouettes intertwined in intimate embrace, bodies forming scissor shape, sensual flowing lines, negative space at intersection point, artistic and tasteful, fashion brand logo, vector style, deep plum and blush pink gradient, elegant composition, single color on dark background, minimal, no text</div>
-      <div class="prompt-meta">Model: RealVisXL V5 (or any) &middot; Aspect: 1:1 &middot; CFG: 7 &middot; Steps: 30</div>
-    </div>
-
-    <div class="prompt-card">
-      <span class="tier-badge tier-subtle">Subtle / Logo</span>
-      <h4>Two Flames - Merging</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Logo of two stylized flames leaning toward each other, tips touching and merging at top into single point, gradient from deep rose through coral to golden at merge point, flame silhouettes subtly suggest two face profiles, modern fashion brand, vector, clean lines, dark background, no text, minimal</div>
-      <div class="prompt-meta">Model: Midjourney v6 &middot; Aspect: 1:1 &middot; Style: --style raw</div>
-    </div>
-
-    <div class="prompt-card">
-      <span class="tier-badge tier-erotic">Erotic / Logo Concept Art</span>
-      <h4>Two Flames - Feminine Fire</h4>
-      <div class="prompt-text" onclick="copyPrompt(this)">Two feminine flame figures intertwined, bodies made of flowing fire, merging at hips and lips, sensual dance of heat, gradient from deep rose through coral to golden at contact points, artistic erotic energy, logo design inspiration, vector illustration, dark plum background, abstract not literal, elegant and bold</div>
-      <div class="prompt-meta">Model: CivitAI / RealVisXL &middot; Aspect: 1:1 &middot; CFG: 7.5 &middot; Steps: 35</div>
+    <div class="prompt-card" data-prompt-id="pride-subtle">
+      <span class="tier-badge tier-subtle">Subtle</span>
+      <h4>Couple at Pride</h4>
+      <div class="prompt-toggle">
+        <button class="active" onclick="showFormat(this, 'natural')">Natural Language</button>
+        <button onclick="showFormat(this, 'json')">JSON</button>
+      </div>
+      <div class="prompt-text" onclick="copyPrompt(this)">Two women at a pride festival laughing together, one wearing a black crop top, the other in a tank top, sunlight and confetti, rainbow flags in soft-focus background, warm vibrant colors, joy and confidence, editorial street photography, candid moment, golden hour lighting, shallow depth of field</div>
+      <div class="prompt-json" onclick="copyPrompt(this)">{
+  "concept": "pride-couple",
+  "tier": "subtle",
+  "prompt": "Two women at a pride festival laughing together, one wearing a black crop top, the other in a tank top, sunlight and confetti, rainbow flags in soft-focus background, warm vibrant colors, joy and confidence, editorial street photography, candid moment, golden hour lighting, shallow depth of field",
+  "negative_prompt": "text, watermark, logo, cartoon, 3d render, blurry, low quality",
+  "aspect_ratio": "4:5",
+  "color_grading": "sunset orange and deep rose color grading, coral warmth, pink highlights",
+  "palette": "B",
+  "platform": "chatgpt OR gemini OR google-ai-studio"
+}</div>
+      <div class="prompt-meta">Platform: ChatGPT, Gemini, or Google AI Studio &middot; Aspect: 4:5</div>
     </div>
 
   </div>
@@ -706,23 +814,43 @@
   <h2>Quick-Start Guide</h2>
 
   <div class="type-demo" style="border-left: 3px solid #E8A838;">
-    <h3 style="color: #E8A838;">For Subtle Prompts (Free, Easy)</h3>
+    <h3 style="color: #E8A838;">Google AI Studio / Nano Banana (Free)</h3>
     <p style="color: #aaa;">
-      <strong>Nano Banana:</strong> Open Google AI Studio, use Imagen 3. Paste prompt directly.<br>
-      <strong>Midjourney:</strong> Discord bot. /imagine [paste prompt]. Add --ar 4:5 --v 6 --style raw for logos.<br>
-      <strong>Tip:</strong> If it gets blocked, add "fashion editorial," "Italian Vogue," or "Annie Leibovitz inspired" to the prompt.
+      Go to <strong>aistudio.google.com</strong>. Use Gemini with image generation enabled (Nano Banana).
+      Paste the natural language prompt. Free tier: ~2-3 images/day with Gemini 3 Pro Image,
+      or use the API with Gemini 2.5 Flash Image for up to 500 images/day.<br><br>
+      <strong>Tip:</strong> If it blocks your prompt, add "fashion editorial" or "fine art photography" to the beginning.
     </p>
   </div>
 
   <div class="type-demo" style="border-left: 3px solid #D94F7A; margin-top: 20px;">
-    <h3 style="color: #D94F7A;">For Sensual + Erotic Prompts</h3>
+    <h3 style="color: #D94F7A;">ChatGPT (Free)</h3>
     <p style="color: #aaa;">
-      <strong>CivitAI (recommended start):</strong><br>
-      1. Go to civitai.com, create account<br>
+      Go to <strong>chatgpt.com</strong>. Free account gives 2-3 image generations per day.
+      Paste the natural language prompt directly into the chat. Works best for subtle-tier prompts.
+      ChatGPT will refuse sensual/erotic content.<br><br>
+      <strong>Tip:</strong> Start with "Generate an image:" before pasting the prompt for best results.
+    </p>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #C76BC5; margin-top: 20px;">
+    <h3 style="color: #C76BC5;">Gemini App (Free)</h3>
+    <p style="color: #aaa;">
+      Open the <strong>Gemini app</strong> on phone or go to <strong>gemini.google.com</strong>.
+      Ask it to generate an image and paste the prompt. Free, no account limits beyond standard usage.
+      Good for quick iterations on subtle-tier content.
+    </p>
+  </div>
+
+  <div class="type-demo" style="border-left: 3px solid #e85555; margin-top: 20px;">
+    <h3 style="color: #e85555;">CivitAI (Free, Uncensored)</h3>
+    <p style="color: #aaa;">
+      For sensual and erotic tier prompts, go to <strong>civitai.com</strong>.<br>
+      1. Create a free account<br>
       2. Settings > toggle "Show NSFW" on<br>
       3. Go to "Generate" tab<br>
       4. Select model: RealVisXL V5.0 or CyberRealistic XL<br>
-      5. Paste prompt. Set CFG to 7-7.5, Steps to 30-35<br>
+      5. Paste prompt from the JSON format (use the "prompt" field). Set CFG to 7-7.5, Steps to 30-35<br>
       6. Generate. Free daily credits available.<br><br>
       <strong>Negative prompt for all:</strong> crude, low quality, deformed, text, watermark, cartoon, anime, 3d render, blurry
     </p>
@@ -745,12 +873,12 @@
 <!-- NEXT STEPS -->
 <section>
   <div class="section-label">Decision Points</div>
-  <h2>What We Need From English</h2>
+  <h2>What We Need From You</h2>
   <div style="font-size: 0.95rem; line-height: 2; color: #aaa;">
     <p>1. <strong style="color: #e8e0d8;">Pick a palette</strong> (A/B/C/D or "I like the plum from C with the orange from B")</p>
     <p>2. <strong style="color: #e8e0d8;">Pick a typography energy</strong> (femme / balanced / androgynous)</p>
     <p>3. <strong style="color: #e8e0d8;">React to generated images</strong> -- "more like this, less like that" is all we need</p>
-    <p>4. <strong style="color: #e8e0d8;">Where on the subtle-to-erotic spectrum?</strong> Social media = subtle tier. Merch for pride events = sensual. Private/subscription content = erotic tier.</p>
+    <p>4. <strong style="color: #e8e0d8;">Where on the subtle-to-sensual spectrum?</strong> Social media = subtle. Merch for pride = sensual. Private content = erotic (CivitAI).</p>
   </div>
 </section>
 
@@ -765,8 +893,30 @@ function copyPrompt(el) {
   navigator.clipboard.writeText(text).then(() => {
     const orig = el.style.borderColor;
     el.style.borderColor = '#D4A55A';
-    setTimeout(() => { el.style.borderColor = orig; }, 1000);
+    el.setAttribute('data-copied', 'true');
+    setTimeout(() => {
+      el.style.borderColor = orig;
+      el.removeAttribute('data-copied');
+    }, 1200);
   });
+}
+
+function showFormat(btn, format) {
+  const card = btn.closest('.prompt-card');
+  const nl = card.querySelector('.prompt-text');
+  const json = card.querySelector('.prompt-json');
+  const buttons = card.querySelectorAll('.prompt-toggle button');
+
+  buttons.forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  if (format === 'json') {
+    nl.style.display = 'none';
+    json.style.display = 'block';
+  } else {
+    nl.style.display = 'block';
+    json.style.display = 'none';
+  }
 }
 </script>
 </body>
